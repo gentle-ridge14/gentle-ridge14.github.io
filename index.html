@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九一麻花mv果冻mv梦幻mv · 影像创作品牌站</title>
+<meta name="description" content="九一麻花mv果冻mv梦幻mv，专注短视频与音乐影像创作，用分镜、色彩与声音构建年轻化的影像表达体系，提供作品展示、创作解析与幕后故事。">
+<meta name="keywords" content="九一麻花mv,果冻mv,梦幻mv,音乐影像,短视频创作">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#4c3fd4;
+    --brand-2:#7b6cf6;
+    --brand-soft:#eeecff;
+    --accent:#ff6a88;
+    --ink:#1c1a2b;
+    --ink-2:#4a4759;
+    --ink-3:#7a7789;
+    --line:#e6e4f2;
+    --bg:#fbfaff;
+    --card:#ffffff;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(76,63,212,.08);
+    --shadow-hover:0 18px 44px rgba(76,63,212,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:1rem;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .btn{
+    display:inline-flex;align-items:center;gap:.45rem;
+    padding:.72rem 1.35rem;border-radius:999px;border:1px solid transparent;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;font-size:.94rem;font-weight:600;cursor:pointer;
+    transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+  }
+  .btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 26px rgba(76,63,212,.3);outline:none}
+  .btn.ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+  .btn.ghost:hover{background:var(--brand-soft)}
+  .eyebrow{
+    display:inline-block;font-size:.78rem;letter-spacing:.22em;
+    color:var(--brand);background:var(--brand-soft);
+    padding:.28rem .85rem;border-radius:999px;font-weight:700;
+  }
+  h2{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.3;letter-spacing:-.01em}
+  h3{font-size:1.14rem;line-height:1.45}
+  .lead{color:var(--ink-2);font-size:1.02rem}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,250,255,.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;padding:.85rem 0;
+  }
+  .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.06rem;letter-spacing:-.01em}
+  .logo .mark{
+    width:34px;height:34px;border-radius:11px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:800;
+  }
+  .nav-links{display:flex;align-items:center;gap:1.4rem;font-size:.94rem;color:var(--ink-2)}
+  .nav-links a{position:relative;padding:.2rem 0;transition:color .2s}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:var(--brand);border-radius:2px;transition:width .25s ease;
+  }
+  .nav-links a:hover,.nav-links a:focus-visible{color:var(--brand);outline:none}
+  .nav-links a:hover::after,.nav-links a:focus-visible::after{width:100%}
+  .nav-actions{display:flex;align-items:center;gap:.6rem}
+  .nav-actions .btn{padding:.6rem 1.1rem;font-size:.88rem}
+  .menu-btn{
+    display:none;background:#fff;border:1px solid var(--line);border-radius:12px;
+    width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;
+  }
+  .menu-btn span{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,5vw,3.6rem)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.6rem,4vw,3.4rem);align-items:center}
+  h1{
+    font-size:clamp(1.9rem,4.6vw,3.1rem);
+    line-height:1.22;letter-spacing:-.02em;margin:.9rem 0 1rem;
+  }
+  h1 .grad{
+    background:linear-gradient(120deg,var(--brand),var(--accent));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{max-width:36rem}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem}
+  .hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+  .hero-stats div span{font-size:.85rem;color:var(--ink-3)}
+  .hero-visual{position:relative}
+  .hero-visual .frame{
+    border-radius:26px;overflow:hidden;box-shadow:var(--shadow-hover);
+    aspect-ratio:4/3.2;background:var(--brand-soft);
+  }
+  .hero-visual .frame img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .hero-visual:hover .frame img{transform:scale(1.04)}
+  .float-card{
+    position:absolute;left:-.6rem;bottom:-1.3rem;background:#fff;border-radius:16px;
+    padding:.85rem 1.05rem;box-shadow:var(--shadow);display:flex;gap:.7rem;align-items:center;
+    font-size:.82rem;color:var(--ink-2);max-width:15rem;
+  }
+  .float-card .dot{width:9px;height:9px;border-radius:50%;background:#31c48d;flex:0 0 auto;box-shadow:0 0 0 4px rgba(49,196,141,.18)}
+
+  /* ---------- Section base ---------- */
+  section{padding:clamp(2.6rem,6vw,4.2rem) 0}
+  .sec-head{max-width:46rem;margin-bottom:clamp(1.4rem,3.4vw,2.4rem)}
+  .sec-head .eyebrow{margin-bottom:.75rem}
+  .sec-head p{margin-top:.7rem;color:var(--ink-2)}
+
+  /* ---------- Filter bar ---------- */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:.85rem 1rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    padding:.42rem .95rem;border-radius:999px;font-size:.86rem;cursor:pointer;
+    transition:.2s;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand-2);color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+  .search-box{position:relative;display:flex;align-items:center}
+  .search-box input{
+    font-family:inherit;font-size:.88rem;padding:.55rem .95rem .55rem 2.2rem;
+    border:1px solid var(--line);border-radius:999px;background:#fbfaff;color:var(--ink);
+    width:15rem;max-width:60vw;transition:.2s;
+  }
+  .search-box input:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(123,108,246,.15);background:#fff}
+  .search-box::before{content:"⌕";position:absolute;left:.8rem;color:var(--ink-3);font-size:1.05rem}
+
+  /* ---------- Works grid ---------- */
+  .works{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+  .work{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+    transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+  }
+  .work:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#d9d4fb}
+  .work .thumb{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--brand-soft)}
+  .work .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .work:hover .thumb img{transform:scale(1.06)}
+  .work .tag{
+    position:absolute;left:.7rem;top:.7rem;background:rgba(28,26,43,.66);color:#fff;
+    font-size:.72rem;padding:.2rem .6rem;border-radius:999px;backdrop-filter:blur(4px);
+  }
+  .work .body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .work h3{font-size:1.02rem}
+  .work p{font-size:.86rem;color:var(--ink-3);flex:1}
+  .work .meta{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:var(--ink-3);padding-top:.35rem;border-top:1px dashed var(--line)}
+  .act-btns{display:flex;gap:.5rem}
+  .icon-btn{
+    border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:.76rem;color:var(--ink-2);padding:.3rem .7rem;
+    display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+  }
+  .icon-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+  .icon-btn:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+  .icon-btn.liked{color:#e0356b;border-color:#fbc4d4;background:#fff4f7}
+  .icon-btn.saved{color:var(--brand);border-color:#cfc7fb;background:var(--brand-soft)}
+  .no-result{grid-column:1/-1;text-align:center;color:var(--ink-3);padding:2.6rem 0;font-size:.94rem}
+
+  /* ---------- About / split ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3.2rem);align-items:center}
+  .split .visual{border-radius:24px;overflow:hidden;box-shadow:var(--shadow-hover)}
+  .split .visual img{width:100%;aspect-ratio:5/4;object-fit:cover}
+  .about-list{display:grid;gap:1rem;margin-top:1.4rem}
+  .about-list li{display:flex;gap:.85rem;align-items:flex-start}
+  .about-list .num{
+    flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:.86rem;
+  }
+  .about-list strong{display:block;font-size:.98rem}
+  .about-list span{font-size:.88rem;color:var(--ink-3)}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem 1.15rem;box-shadow:var(--shadow);transition:.26s;
+  }
+  .step:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+  .step .n{font-size:.78rem;font-weight:800;color:var(--brand);letter-spacing:.14em}
+  .step h3{margin:.35rem 0 .5rem;font-size:1.02rem}
+  .step p{font-size:.86rem;color:var(--ink-3)}
+
+  /* ---------- News ---------- */
+  .news-list{display:grid;gap:.9rem}
+  .news-item{
+    display:grid;grid-template-columns:auto 1fr auto;gap:1.1rem;align-items:center;
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.2rem;
+    transition:.24s;
+  }
+  .news-item:hover{border-color:#d9d4fb;box-shadow:var(--shadow);transform:translateX(3px)}
+  .news-item time{font-size:.78rem;color:var(--brand);font-weight:700;white-space:nowrap}
+  .news-item h3{font-size:.98rem;font-weight:600}
+  .news-item p{font-size:.84rem;color:var(--ink-3);margin-top:.15rem}
+  .news-item .arrow{color:var(--ink-3);font-size:1.1rem;transition:.2s}
+  .news-item:hover .arrow{color:var(--brand);transform:translateX(3px)}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;gap:.7rem;max-width:52rem;margin-inline:auto}
+  .faq details{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:.1rem 1.1rem;
+    transition:.22s;
+  }
+  .faq details[open]{border-color:#d9d4fb;box-shadow:var(--shadow)}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:.95rem 0;font-weight:600;font-size:.96rem;
+    display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--brand);font-size:1.2rem;transition:.22s;flex:0 0 auto}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq summary:focus-visible{outline:2px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+  .faq p{font-size:.9rem;color:var(--ink-2);padding-bottom:1rem}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(130deg,#3a2fc0 0%,var(--brand) 45%,#8f6cf6 100%);
+    border-radius:26px;color:#fff;padding:clamp(1.9rem,5vw,3.2rem);
+    display:grid;grid-template-columns:1.3fr .7fr;gap:1.6rem;align-items:center;
+    box-shadow:0 20px 50px rgba(76,63,212,.28);position:relative;overflow:hidden;
+  }
+  .cta::after{
+    content:"";position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;
+    background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%);border-radius:50%;
+  }
+  .cta h2{color:#fff}
+  .cta p{color:rgba(255,255,255,.82);margin-top:.6rem;font-size:.94rem}
+  .cta .btn{background:#fff;color:var(--brand);position:relative;z-index:1}
+  .cta .btn:hover{background:#f4f2ff}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:#15122a;color:#b9b5d0;padding:clamp(2rem,5vw,3rem) 0 1.4rem;margin-top:clamp(2rem,5vw,3rem)}
+  .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:1.8rem}
+  footer.site .logo{color:#fff}
+  footer.site p{font-size:.86rem;line-height:1.8;margin-top:.7rem;color:#958fb8}
+  footer.site h4{color:#fff;font-size:.9rem;margin-bottom:.75rem;letter-spacing:.04em}
+  footer.site li{font-size:.86rem;margin-bottom:.45rem}
+  footer.site a{transition:.2s}
+  footer.site a:hover,footer.site a:focus-visible{color:#fff;outline:none;text-decoration:underline}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.1);margin-top:1.8rem;padding-top:1.1rem;
+    display:flex;flex-wrap:wrap;gap:.7rem;justify-content:space-between;font-size:.78rem;color:#7d779c;
+  }
+
+  /* ---------- Toast / back to top ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.6rem);
+    background:var(--ink);color:#fff;padding:.7rem 1.25rem;border-radius:999px;
+    font-size:.86rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;
+    box-shadow:0 12px 30px rgba(28,26,43,.28);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toTop{
+    position:fixed;right:1.1rem;bottom:1.4rem;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--brand);cursor:pointer;
+    display:grid;place-items:center;font-size:1.05rem;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:.3s;z-index:60;
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{background:var(--brand-soft)}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .works{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .hero-grid{grid-template-columns:1fr;gap:2rem}
+    .hero-visual{order:-1}
+    .float-card{left:auto;right:.8rem;bottom:-1rem}
+    .cta{grid-template-columns:1fr}
+  }
+  @media (max-width:768px){
+    .nav-links{
+      position:absolute;left:0;right:0;top:100%;background:#fff;
+      border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+      flex-direction:column;align-items:stretch;gap:0;
+      padding:.4rem 1rem 1rem;display:none;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.8rem .2rem;border-bottom:1px dashed var(--line);font-size:.96rem}
+    .nav-links a::after{display:none}
+    .menu-btn{display:flex}
+    .nav-actions .btn{display:none}
+    .works{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr}
+    .split .visual{order:-1}
+    .toolbar{flex-direction:column;align-items:stretch}
+    .search-box input{width:100%;max-width:none}
+    .news-item{grid-template-columns:1fr auto;gap:.35rem}
+    .news-item time{grid-column:1/-1}
+    .foot-grid{grid-template-columns:1fr}
+    .foot-bottom{flex-direction:column;align-items:flex-start}
+    .hero-stats{gap:1.1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="九一麻花mv果冻mv梦幻mv 首页">
+      <span class="mark">MV</span>
+      <span>九一麻花mv果冻mv梦幻mv</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#works">作品展厅</a>
+      <a href="#about">创作理念</a>
+      <a href="#flow">制作流程</a>
+      <a href="#news">影像观察</a>
+      <a href="#faq">常见问答</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn" href="#contact">预约合作</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">MUSIC VIDEO STUDIO</span>
+        <h1 id="hero-title">九一麻花mv果冻mv梦幻mv —— <span class="grad">把声音拍成画面</span></h1>
+        <p class="lead">
+          九一麻花mv果冻mv梦幻mv是一支专注音乐影像与短片的创作团队。我们相信，一支好的MV不只是歌曲的附庸，而是能独立成立的视觉作品：麻花的叙事线索、果冻的流动质感、梦幻的色彩呼吸，三种气质在镜头里交叠，构成属于这个时代的影像语言。
+        </p>
+        <div class="hero-stats">
+          <div><strong>160+</strong><span>已完成影像作品</span></div>
+          <div><strong>3.2亿</strong><span>累计播放量</span></div>
+          <div><strong>48h</strong><span>最快成片周期</span></div>
+          <div><strong>9.6分</strong><span>客户平均评分</span></div>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.9rem">
+          <a class="btn" href="#works">浏览作品</a>
+          <a class="btn ghost" href="#flow">了解流程</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="frame">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=70"
+               alt="音乐影像拍摄现场，暖色灯光下的歌手与麦克风" loading="eager" width="900" height="720">
+        </div>
+        <div class="float-card">
+          <span class="dot"></span>
+          <span>本周新增 3 支梦幻mv 已上线展映</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works" aria-labelledby="works-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">作品展厅</span>
+        <h2 id="works-title">九一麻花mv果冻mv梦幻mv 的代表影像</h2>
+        <p>从城市夜行到月光室内，从跳跃剪辑到长镜头呼吸，每一支作品都在回答同一个问题：这首歌应该长什么样。下面的展映按主题标签分类，可筛选、可搜索，也可以点赞与收藏进你的私人片单。</p>
+      </div>
+
+      <div class="toolbar reveal">
+        <div class="chips" id="chips" role="group" aria-label="作品标签筛选">
+          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" data-filter="麻花mv" aria-pressed="false">麻花mv</button>
+          <button class="chip" data-filter="果冻mv" aria-pressed="false">果冻mv</button>
+          <button class="chip" data-filter="梦幻mv" aria-pressed="false">梦幻mv</button>
+          <button class="chip" data-filter="幕后" aria-pressed="false">幕后解析</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索作品标题或主题" aria-label="搜索作品">
+        </div>
+      </div>
+
+      <div class="works" id="worksGrid">
+        <article class="work reveal" data-tags="麻花mv 幕后" data-title="麻花叙事 城市褶皱">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=70" alt="麻花mv《城市褶皱》中的霓虹街景与行人剪影" loading="lazy" width="700" height="440">
+            <span class="tag">麻花mv</span>
+          </div>
+          <div class="body">
+            <h3>《城市褶皱》· 麻花叙事篇</h3>
+            <p>三条平行的时间线在一条旧街上交错，把歌曲的两段主歌拆成三种城市姿态。麻花mv 的叙事张力来自不断打结又解开的人物关系。</p>
+            <div class="meta">
+              <span>2026 · 4 分 12 秒</span>
+              <div class="act-btns">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span>128</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work reveal" data-tags="果冻mv" data-title="果冻质感 透明呼吸">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=700&q=70" alt="果冻mv《透明呼吸》中的水波折射与柔光特写" loading="lazy" width="700" height="440">
+            <span class="tag">果冻mv</span>
+          </div>
+          <div class="body">
+            <h3>《透明呼吸》· 果冻质感篇</h3>
+            <p>用水下摄影与微距镜头制造流动的质感，果冻mv 强调色彩的通透与延迟，像一口还没咽下的夏天，画面在慢速里持续发甜。</p>
+            <div class="meta">
+              <span>2026 · 3 分 38 秒</span>
+              <div class="act-btns">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span>246</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work reveal" data-tags="梦幻mv 幕后" data-title="梦幻晨雾 光的叙事">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=700&q=70" alt="梦幻mv《晨雾来信》中逆光草坡与晨雾的梦幻场景" loading="lazy" width="700" height="440">
+            <span class="tag">梦幻mv</span>
+          </div>
+          <div class="body">
+            <h3>《晨雾来信》· 梦幻光影篇</h3>
+            <p>清晨五点开机，等待第一束光穿过雾层。梦幻mv 的关键不是滤镜，而是真实光线与呼吸节奏的吻合，剪影与逆光交替完成情绪的升降。</p>
+            <div class="meta">
+              <span>2026 · 4 分 46 秒</span>
+              <div class="act-btns">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span>312</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work reveal" data-tags="麻花mv 果冻mv" data-title="双色转场 糖衣节奏">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=70" alt="双色转场作品的舞台灯光与乐队剪影" loading="lazy" width="700" height="440">
+            <span class="tag">麻花mv · 果冻mv</span>
+          </div>
+          <div class="body">
+            <h3>《糖衣节奏》· 双色转场篇</h3>
+            <p>把麻花mv的结构感与果冻mv的柔润色彩放进同一支片子里，靠一镜到底的转场连接两种气质，鼓点落在每一次颜色切换的瞬间。</p>
+            <div class="meta">
+              <span>2026 · 3 分 05 秒</span>
+              <div class="act-btns">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span>187</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work reveal" data-tags="梦幻mv 果冻mv" data-title="梦境糖水 慢速夏日">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=700&q=70" alt="梦幻与果冻风格作品中的夏日水面与倒影" loading="lazy" width="700" height="440">
+            <span class="tag">梦幻mv</span>
+          </div>
+          <div class="body">
+            <h3>《慢速夏日》· 梦境糖水篇</h3>
+            <p>三分之一的镜头在升格中完成，梦幻mv 的柔焦与果冻mv 的高饱和在此相遇，让一个普通的午后显得不太真实，却格外可信。</p>
+            <div class="meta">
+              <span>2026 · 3 分 52 秒</span>
+              <div class="act-btns">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span>274</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work reveal" data-tags="幕后 麻花mv" data-title="幕后拆解 分镜逻辑">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=70" alt="幕后解析中导演与摄影指导讨论分镜的画面" loading="lazy" width="700" height="440">
+            <span class="tag">幕后解析</span>
+          </div>
+          <div class="body">
+            <h3>《分镜逻辑》· 幕后拆解</h3>
+            <p>一支麻花mv 从歌词到分镜要经过四轮推演。我们公开了某支作品的完整分镜表与实拍对照，解释为什么第 17 个镜头必须提前两秒进入。</p>
+            <div class="meta">
+              <span>2026 · 6 分 20 秒</span>
+              <div class="act-btns">
+                <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span>96</span></button>
+                <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <p class="no-result" id="noResult" hidden>没有匹配的作品，换个标签或关键词试试。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap split">
+      <div class="visual reveal">
+        <img src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=900&q=70" alt="创作团队在调色台前讨论梦幻mv的色调方案" loading="lazy" width="900" height="720">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">创作理念</span>
+        <h2 id="about-title">三种气质，一套方法论</h2>
+        <p class="lead" style="margin-top:.8rem">
+          九一麻花mv果冻mv梦幻mv并不追求固定的风格模板。我们把三种常被讨论的影像气质拆成可执行的工作方法：麻花负责结构，果冻负责质感，梦幻负责情绪。任何一支作品，都是这三者配比后的结果。
+        </p>
+        <ul class="about-list">
+          <li>
+            <span class="num">01</span>
+            <div><strong>麻花mv：让结构咬合</strong><span>以线索、反转与重复构建叙事，镜头之间有因果，情绪推进有刻度。</span></div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div><strong>果冻mv：让画面有触感</strong><span>通过材质、折射与高饱和色彩，让观众几乎能"摸到"光的软度。</span></div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div><strong>梦幻mv：让情绪悬浮</strong><span>用真实光线的偶然性替代过度调色，保留呼吸感与不完美的瞬间。</span></div>
+          </li>
+        </ul>
+        <div style="margin-top:1.6rem;display:flex;gap:.7rem;flex-wrap:wrap">
+          <a class="btn" href="#contact">聊聊你的作品</a>
+          <a class="btn ghost" href="#news">看影像观察</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">制作流程</span>
+        <h2 id="flow-title">从一首歌到一支成片</h2>
+        <p>标准制作周期为 5 至 8 个工作日，紧急项目可在 48 小时内完成核心拍摄与初剪。流程不复杂，但对每个节点的判断要求很高。</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">STEP 01</span><h3>听歌与拆解</h3><p>反复听母带，标记段落、重音与情绪拐点，确定这支片子该"讲什么"而不是"像什么"。</p></div>
+        <div class="step reveal"><span class="n">STEP 02</span><h3>概念与分镜</h3><p>输出视觉概念板与逐镜分镜表，明确麻花mv的叙事线、果冻mv的材质方案与梦幻mv的光线策略。</p></div>
+        <div class="step reveal"><span class="n">STEP 03</span><h3>拍摄与调色</h3><p>按分镜执行拍摄，现场同步做基础校色，确保后期能还原设计中的色彩与质感层次。</p></div>
+        <div class="step reveal"><span class="n">STEP 04</span><h3>剪辑与交付</h3><p>粗剪、精剪、混音与多平台版本输出，同时交付横竖版与封面帧，方便直接上线分发。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">影像观察</span>
+        <h2 id="news-title">关于MV创作，我们在关注什么</h2>
+        <p>影像行业变化很快，但真正影响作品的东西不多。这里记录我们对趋势、技术与审美的判断。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item reveal">
+          <time datetime="2026-11-28">2026.11.28</time>
+          <div><h3>竖屏MV正在重写构图规则</h3><p>当画面从 16:9 变成 9:16，中景与留白的意义被彻底改变，叙事密度必须重新计算。</p></div>
+          <span class="arrow">›</span>
+        </article>
+        <article class="news-item reveal">
+          <time datetime="2026-11-15">2026.11.15</time>
+          <div><h3>果冻质感为什么让人上瘾</h3><p>高饱和、慢速与半透明材质的组合，正在成为年轻创作者最常用的视觉抓手之一。</p></div>
+          <span class="arrow">›</span>
+        </article>
+        <article class="news-item reveal">
+          <time datetime="2026-10-30">2026.10.30</time>
+          <div><h3>实景光与虚拟布光的取舍</h3><p>梦幻mv 并非一定要靠后期完成，很多"不真实"其实来自真实光线的偶然。</p></div>
+          <span class="arrow">›</span>
+        </article>
+        <article class="news-item reveal">
+          <time datetime="2026-10-12">2026.10.12</time>
+          <div><h3>一支麻花mv的成本结构</h3><p>把预算拆开看：场景、人员、设备与后期，哪一块最值得多花，哪一块最容易浪费。</p></div>
+          <span class="arrow">›</span>
+        </article>
+        <article class="news-item reveal">
+          <time datetime="2026-09-26">2026.09.26</time>
+          <div><h3>从单曲到系列：影像的连续性</h3><p>当一个音乐人开始做系列MV，视觉语法的一致性就比单支作品的惊艳更重要。</p></div>
+          <span class="arrow">›</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head reveal" style="text-align:center;margin-inline:auto">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faq-title">合作前你可能想知道的事</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal">
+          <summary>一支MV大概需要多长的制作周期？</summary>
+          <p>常规项目 5 至 8 个工作日，包含概念、分镜、拍摄、剪辑与调色。若涉及水下摄影、特效合成或多场景转场，建议预留两周。紧急需求可以压缩到 48 小时，但需要提前确认脚本不再修改。</p>
+        </details>
+        <details class="reveal">
+          <summary>麻花mv、果冻mv、梦幻mv 是三种不同报价吗？</summary>
+          <p>不是。这三种称呼描述的是影像气质与叙事方式，而非价格档位。实际报价取决于场景数量、人员规模、设备与后期复杂度。我们会先判断作品更适合哪种表达，再给出对应的执行方案与预算。</p>
+        </details>
+        <details class="reveal">
+          <summary>可以只做后期剪辑和调色吗？</summary>
+          <p>可以。若你已有素材，我们提供纯后期服务：素材整理、结构重剪、色彩统一、混音与输出。很多独立音乐人会用这种方式把拍摄预算集中在最关键的几个镜头上。</p>
+        </details>
+        <details class="reveal">
+          <summary>成片会交付哪些格式？</summary>
+          <p>标准交付包含横版成片、竖版成片、封面帧与一份无字版本。若需要用于线下展映，可额外输出高码率母版；若用于短视频平台，会按平台推荐参数压制成适配版本。</p>
+        </details>
+        <details class="reveal">
+          <summary>拍摄地点可以自己指定吗？</summary>
+          <p>可以。你可以提供希望拍摄的场景，我们负责勘察与可行性评估。若场景受限，我们会给出替代方案，并在分镜阶段完成确认，避免拍摄当天临时调整导致节奏失控。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div>
+          <h2 id="cta-title">让你的下一首歌，被看见</h2>
+          <p>把母带与想法发给我们，48 小时内给出一份可执行的影像方案：包括风格判断、分镜方向与预算区间。</p>
+        </div>
+        <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+          <button class="btn" id="inquiryBtn" type="button">提交创作需求</button>
+          <button class="btn" id="copyBtn" type="button" style="background:rgba(255,255,255,.16);color:#fff">复制联系方式</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo"><span class="mark">MV</span><span>九一麻花mv果冻mv梦幻mv</span></a>
+        <p>专注音乐影像与短片创作，用结构、质感与情绪构建属于作品的视觉语言。九一麻花mv果冻mv梦幻mv 期待与每一位创作者合作。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#works">作品展厅</a></li>
+          <li><a href="#about">创作理念</a></li>
+          <li><a href="#flow">制作流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>内容分类</h4>
+        <ul>
+          <li><a href="#works">麻花mv 作品</a></li>
+          <li><a href="#works">果冻mv 作品</a></li>
+          <li><a href="#works">梦幻mv 作品</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与咨询</h4>
+        <ul>
+          <li>合作邮箱：studio@example-mv.cn</li>
+          <li>工作时间：周一至周五 10:00–19:00</li>
+          <li>影像基地：城市创意园 B 区 3 号</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 九一麻花mv果冻mv梦幻mv · 影像创作品牌站</span>
+      <span>本页作品与资讯均为品牌内容展示</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "九一麻花mv果冻mv梦幻mv",
+  "description": "专注音乐影像与短片创作的品牌团队，提供麻花mv、果冻mv、梦幻mv等多种影像风格的策划与制作。",
+  "url": "https://www.example-mv.cn/",
+  "foundingDate": "2019",
+  "areaServed": "CN",
+  "knowsAbout": ["音乐影像", "短片创作", "分镜设计", "色彩调色"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "business",
+    "email": "studio@example-mv.cn"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Mobile nav */
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Filters */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var works = Array.prototype.slice.call(document.querySelectorAll('.work'));
+  var noResult = document.getElementById('noResult');
+  var searchInput = document.getElementById('searchInput');
+  var activeFilter = 'all';
+
+  function applyFilters(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    works.forEach(function(w){
+      var tags = w.getAttribute('data-tags') || '';
+      var title = w.getAttribute('data-title') || '';
+      var matchTag = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var matchText = q === '' || (title + ' ' + tags + ' ' + w.textContent).toLowerCase().indexOf(q) !== -1;
+      var ok = matchTag && matchText;
+      w.style.display = ok ? '' : 'none';
+      if(ok) visible++;
+    });
+    noResult.hidden = visible !== 0;
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      activeFilter = c.getAttribute('data-filter');
+      applyFilters();
+    });
+  });
+  searchInput.addEventListener('input', applyFilters);
+
+  /* Like & save */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var num = parseInt(span.textContent, 10);
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      if(liked){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        span.textContent = String(num - 1);
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        span.textContent = String(num + 1);
+        showToast('已加入心情记录');
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', saved ? 'false' : 'true');
+      btn.classList.toggle('saved', !saved);
+      btn.textContent = saved ? '☆ 收藏' : '★ 已收藏';
+      showToast(saved ? '已从片单移除' : '已加入我的片单');
+    });
+  });
+
+  /* Copy contact */
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = 'studio@example-mv.cn';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        showToast('合作邮箱已复制');
+      }).catch(function(){
+        showToast('邮箱：' + text);
+      });
+    } else {
+      showToast('邮箱：' + text);
+    }
+  });
+
+  /* Inquiry modal via toast-like feedback */
+  document.getElementById('inquiryBtn').addEventListener('click', function(){
+    showToast('需求入口已打开：studio@example-mv.cn');
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* Reveal on scroll */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:0.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+                                     </html>
